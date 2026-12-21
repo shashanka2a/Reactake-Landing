@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --color-ink: #141414;
+  --color-paper: #f6f4ef;
+  --color-signal: #ff5233;
+  --color-graphite: #55534f;
+}
+
+@keyframes meter {
+  from { transform: scaleY(.48); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes signal {
+  50% { opacity: .45; }
+}
+
+@keyframes appear {
+  from { opacity: .5; }
+}
+
+@keyframes rise {
+  from { transform: translateY(9px); }
+}
+
+@keyframes device {
+  from { transform: translateY(9px) rotate(-5deg); }
+  to { transform: translateY(0) rotate(-3deg); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  button, summary, select {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

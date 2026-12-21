@@ -1,0 +1,10 @@
+{
+  "description": "A landing page for Reactake, a mobile screen recording and reaction video studio that helps creators record, customize, and export polished videos.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
