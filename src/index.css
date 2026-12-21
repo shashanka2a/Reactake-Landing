@@ -60,6 +60,21 @@
   }
 }
 
+@keyframes phone-enter {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translateY(26px) rotateY(10deg) rotateZ(-3deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes cycle-progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
 @keyframes line-rise {
   0% {
     opacity: 0;
