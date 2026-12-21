@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { HeroMobileStage } from './components/HeroMobileStage'
-import { BrandMark, Icon } from './components/Icons'
+import { HeroSvgPhone } from './components/HeroSvgPhone'
+import { AppleIcon, BrandMark, GooglePlayIcon, Icon } from './components/Icons'
 import { MobilePlayground } from './components/MobilePlayground'
-import { MobileUseCases } from './components/MobileUseCases'
 import { MobileWorkflow } from './components/MobileWorkflow'
 import { useInView, useReveal } from './components/MotionPrimitives'
 import {
   FAQ_ITEMS,
-  HERO_SCENARIOS,
-  MOBILE_USE_CASES,
   PLAYGROUND_PRESETS,
   PRICING_PLANS,
 } from './data/studio'
@@ -16,13 +13,10 @@ import {
 const WRAP = 'mx-auto w-full max-w-[1280px] px-5 sm:px-10 xl:px-12'
 const BTN_PRIMARY =
   'press-tactile inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-signal px-6 text-sm font-bold text-ink shadow-[0_10px_28px_-12px_rgba(255,82,51,0.75)] hover:bg-signal-hover'
-const BTN_SECONDARY =
-  'press-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-ink/20 bg-paper px-5 text-sm font-semibold text-ink hover:border-ink/45 hover:bg-paper-warm'
 
 const NAV_LINKS = [
   ['Demo', 'playground'],
   ['Workflow', 'features'],
-  ['Creators', 'use-cases'],
   ['Pricing', 'pricing'],
 ] as const
 
@@ -73,23 +67,23 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-paper text-ink">
-      {/* Compact translucent navigation */}
+      {/* Minimal sticky navigation */}
       <header
-        className={`sticky top-0 z-40 transition-[background-color,border-color,box-shadow] duration-200 ${
+        className={`sticky top-0 z-40 transition-[background-color,border-color] duration-200 ${
           scrolled
-            ? 'border-b border-ink/12 bg-paper/92 shadow-[0_6px_24px_-18px_rgba(20,20,20,0.35)] backdrop-blur-md'
-            : 'border-b border-ink/8 bg-paper'
+            ? 'border-b border-ink/10 bg-paper/94 backdrop-blur-md'
+            : 'border-b border-transparent bg-paper'
         }`}
       >
-        <div className={`${WRAP} flex min-h-[68px] items-center justify-between gap-4`}>
-          <BrandMark />
+        <div className={`${WRAP} flex min-h-[64px] items-center justify-between gap-4`}>
+          <BrandMark compact />
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-9 md:flex">
             {NAV_LINKS.map(([label, id]) => (
               <a
                 key={id}
                 href={`#${id}`}
-                className="relative flex min-h-11 items-center text-sm font-semibold text-graphite transition-colors hover:text-ink after:absolute after:bottom-2.5 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-signal after:transition-transform after:duration-200 hover:after:scale-x-100"
+                className="relative flex min-h-10 items-center text-[14px] font-medium text-graphite transition-colors duration-150 hover:text-ink after:absolute after:bottom-1.5 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-200 hover:after:scale-x-100"
               >
                 {label}
               </a>
@@ -100,10 +94,9 @@ export default function App() {
             <button
               type="button"
               onClick={() => openDownload('iOS & Android')}
-              className="press-tactile inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-bold text-paper hover:bg-[#2c2c29]"
+              className="press-tactile inline-flex min-h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-semibold text-paper hover:bg-[#2a2a28]"
             >
               <span>Get the app</span>
-              <Icon name="down" size={14} />
             </button>
             <button
               type="button"
@@ -111,9 +104,9 @@ export default function App() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               onClick={() => setMenuOpen(o => !o)}
-              className="press-tactile grid size-10 place-items-center rounded-full border border-ink/20 bg-paper md:hidden"
+              className="press-tactile grid size-9 place-items-center rounded-full border border-ink/18 bg-paper md:hidden"
             >
-              <Icon name={menuOpen ? 'close' : 'menu'} size={18} />
+              <Icon name={menuOpen ? 'close' : 'menu'} size={17} />
             </button>
           </div>
         </div>
@@ -122,18 +115,18 @@ export default function App() {
           <nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            className="border-t border-ink/12 bg-paper md:hidden"
+            className="border-t border-ink/10 bg-paper md:hidden"
           >
-            <div className={`${WRAP} grid divide-y divide-ink/10 py-1`}>
+            <div className={`${WRAP} grid divide-y divide-ink/8 py-1`}>
               {NAV_LINKS.map(([label, id]) => (
                 <a
                   key={id}
                   href={`#${id}`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-12 items-center justify-between text-base font-semibold text-ink"
+                  className="flex min-h-12 items-center justify-between text-[15px] font-medium text-ink"
                 >
                   <span>{label}</span>
-                  <Icon name="arrowUpRight" size={16} className="text-graphite-soft" />
+                  <Icon name="arrowUpRight" size={15} className="text-graphite-soft" />
                 </a>
               ))}
             </div>
@@ -142,76 +135,79 @@ export default function App() {
       </header>
 
       <main>
-        {/* HERO — Mobile-first iPhone & Android showcase */}
+        {/* HERO — Minimal composition with SVG-powered animated smartphone */}
         <section
           ref={heroRef}
           aria-labelledby="hero-title"
           className="overflow-x-clip bg-paper"
         >
           <div
-            className={`${WRAP} grid items-center gap-8 pb-12 pt-8 sm:pt-12 lg:grid-cols-[0.86fr_1.14fr] lg:gap-10 lg:pb-16 lg:pt-12`}
+            className={`${WRAP} grid grid-cols-1 gap-6 pb-10 pt-8 sm:gap-8 sm:pb-14 sm:pt-10 lg:min-h-[580px] lg:grid-cols-[0.86fr_1.14fr] lg:grid-rows-[1fr_auto] lg:items-center lg:gap-x-8 lg:gap-y-0 lg:pb-12 lg:pt-8`}
           >
-            <div>
-              {/* Honest native platform eyebrow */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-ink/14 bg-paper-warm px-3 py-1.5 motion-safe:animate-[line-rise_420ms_cubic-bezier(0.22,1,0.36,1)]">
-                <span className="size-2 rounded-full bg-signal motion-safe:animate-[signal-pulse_1.6s_ease-in-out_infinite]" />
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
-                  Native app · iOS &amp; Android
-                </span>
-              </div>
-
+            {/* Copy block: top on mobile, vertically centered left column on desktop */}
+            <div className="lg:col-start-1 lg:row-start-1 lg:self-end lg:pb-6 motion-safe:animate-[hero-enter_560ms_cubic-bezier(0.22,1,0.36,1)]">
               <h1
                 id="hero-title"
-                className="mt-5 text-[clamp(3rem,6vw,5.4rem)] font-bold leading-[0.94] tracking-[-0.068em] text-ink motion-safe:animate-[line-rise_580ms_cubic-bezier(0.22,1,0.36,1)]"
+                className="text-[clamp(2.55rem,9vw,3.3rem)] font-bold leading-[0.92] tracking-[-0.056em] text-ink lg:text-[clamp(2.6rem,4.1vw,4.1rem)] lg:leading-[0.9] lg:tracking-[-0.058em]"
               >
-                Real reactions.
-                <br />
-                Right from
-                <br />
-                your phone<span className="text-signal">.</span>
+                <span className="block lg:whitespace-nowrap">Real reactions.</span>
+                <span className="block lg:whitespace-nowrap">Right from</span>
+                <span className="block lg:whitespace-nowrap">
+                  your phone<span className="text-signal">.</span>
+                </span>
               </h1>
 
-              <p className="mt-5 max-w-[420px] text-base leading-[1.6] text-graphite sm:text-[18px] motion-safe:animate-[line-rise_720ms_cubic-bezier(0.22,1,0.36,1)]">
-                Record your screen and front camera together in one take. Move your facecam, balance your voice and share straight from your pocket.
-              </p>
-
-              {/* Honest platform download actions */}
-              <div className="mt-7 flex flex-wrap items-center gap-2.5 motion-safe:animate-[line-rise_840ms_cubic-bezier(0.22,1,0.36,1)]">
-                <button
-                  type="button"
-                  onClick={() => openDownload('iOS')}
-                  className={BTN_PRIMARY}
-                >
-                  <Icon name="smartphone" size={16} />
-                  <span>App Store</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openDownload('Android')}
-                  className="press-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-bold text-paper hover:bg-[#2c2c29]"
-                >
-                  <Icon name="smartphone" size={16} />
-                  <span>Google Play</span>
-                </button>
-                <a href="#playground" className={BTN_SECONDARY}>
-                  <Icon name="play" size={14} />
-                  <span>Try demo</span>
-                </a>
-              </div>
-
-              <p className="mt-4 font-mono text-[11px] leading-relaxed text-graphite-soft">
-                Store links and supported OS versions will be published at launch. No camera permissions needed for the web demo.
+              <p className="mt-4 max-w-[380px] text-[15px] leading-[1.55] text-graphite sm:mt-5 sm:text-[17px]">
+                Record your screen and facecam. Fine-tune your reaction and share it in any format.
               </p>
             </div>
 
-            {/* Portrait-first multi-phone hero stage */}
-            <HeroMobileStage
-              scenarios={HERO_SCENARIOS}
-              playing={playing}
-              onTogglePlay={() => setPlaying(p => !p)}
-              inView={heroInView}
-              time={time}
-            />
+            {/* Animated SVG smartphone: middle on mobile, spans full right column on desktop */}
+            <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 motion-safe:animate-[hero-enter_720ms_cubic-bezier(0.22,1,0.36,1)]">
+              <HeroSvgPhone
+                playing={playing}
+                onTogglePlay={() => setPlaying(p => !p)}
+                inView={heroInView}
+                time={time}
+              />
+            </div>
+
+            {/* Authentic store download buttons: bottom on mobile, aligned under copy on desktop */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 lg:col-start-1 lg:row-start-2 lg:justify-start lg:self-start lg:pb-12 motion-safe:animate-[hero-enter_840ms_cubic-bezier(0.22,1,0.36,1)]">
+              <button
+                type="button"
+                onClick={() => openDownload('iOS')}
+                aria-label="Reactake on the App Store — coming soon"
+                className="press-tactile inline-flex min-h-[50px] items-center gap-2.5 rounded-xl bg-ink px-4 py-2 text-left text-paper hover:bg-[#2a2a28]"
+              >
+                <AppleIcon size={20} className="text-paper" />
+                <span className="leading-none">
+                  <span className="block font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-[#c8c3ba]">
+                    Coming soon
+                  </span>
+                  <span className="mt-1 block text-[14px] font-semibold tracking-tight text-paper">
+                    App Store
+                  </span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => openDownload('Android')}
+                aria-label="Reactake on Google Play — coming soon"
+                className="press-tactile inline-flex min-h-[50px] items-center gap-2.5 rounded-xl border border-ink/18 bg-paper px-4 py-2 text-left text-ink hover:border-ink/40 hover:bg-paper-warm"
+              >
+                <GooglePlayIcon size={19} className="text-ink" />
+                <span className="leading-none">
+                  <span className="block font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-graphite-soft">
+                    Coming soon
+                  </span>
+                  <span className="mt-1 block text-[14px] font-semibold tracking-tight text-ink">
+                    Google Play
+                  </span>
+                </span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -230,11 +226,8 @@ export default function App() {
           time={time}
         />
 
-        {/* ALTERNATING EVERYDAY MOBILE CREATOR USE CASES */}
-        <MobileUseCases cases={MOBILE_USE_CASES} playing={playing} />
-
         {/* TRANSPARENT PRICING */}
-        <section id="pricing" ref={pricingReveal.ref} className="bg-paper py-16 sm:py-22">
+        <section id="pricing" ref={pricingReveal.ref} className="border-t border-ink/12 bg-paper-warm py-16 sm:py-22">
           <div className={WRAP} data-reveal={pricingReveal.revealState}>
             <header className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-ink/12 pb-6 sm:mb-12">
               <div>
@@ -259,7 +252,7 @@ export default function App() {
                     className={`flex flex-col justify-between rounded-3xl border p-6 sm:p-8 ${
                       isFeatured
                         ? 'border-ink bg-ink text-paper shadow-[0_24px_60px_-28px_rgba(20,20,20,0.48)]'
-                        : 'border-ink/15 bg-paper-warm/55 text-ink'
+                        : 'border-ink/15 bg-paper text-ink'
                     }`}
                   >
                     <div>
@@ -268,7 +261,7 @@ export default function App() {
                           className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] ${
                             isFeatured
                               ? 'bg-signal text-ink'
-                              : 'border border-ink/15 bg-paper text-graphite'
+                              : 'border border-ink/15 bg-paper-warm text-graphite'
                           }`}
                         >
                           {plan.tag}

@@ -75,6 +75,21 @@
   100% { width: 100%; }
 }
 
+@keyframes svg-wave {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes svg-ring-fill {
+  0% { stroke-dashoffset: 62.8; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes hero-enter {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes line-rise {
   0% {
     opacity: 0;

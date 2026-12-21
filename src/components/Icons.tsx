@@ -106,6 +106,39 @@ export function Icon({
   )
 }
 
+export function AppleIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={`shrink-0 ${className}`}
+    >
+      <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
+    </svg>
+  )
+}
+
+export function GooglePlayIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className={`shrink-0 ${className}`}
+    >
+      <path d="M3.61 2.42c-.23.24-.36.62-.36 1.1v16.96c0 .48.13.86.36 1.1l.06.06 9.5-9.5v-.22l-9.5-9.5-.06.06Z" fill="currentColor" opacity="0.95" />
+      <path d="M16.34 15.32 13.17 12.15v-.22l3.17-3.17.07.04 3.76 2.14c1.07.61 1.07 1.6 0 2.21l-3.76 2.13-.07.04Z" fill="#ff5233" />
+      <path d="M16.41 15.28 13.17 12 3.61 21.56c.35.37.94.42 1.6.05l11.2-6.33Z" fill="currentColor" opacity="0.62" />
+      <path d="M16.41 8.72 5.21 2.39c-.66-.37-1.25-.32-1.6.05L13.17 12l3.24-3.28Z" fill="currentColor" opacity="0.78" />
+    </svg>
+  )
+}
+
 export function BrandMark({ inverse = false, compact = false }: { inverse?: boolean; compact?: boolean }) {
   return (
     <a
